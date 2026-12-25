@@ -21,13 +21,13 @@ jobs:
                   except OSError:
                       if attempt==3: raise
                       time.sleep(12)
-          url='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/7f99927ef3c56aab56c98c54b30c7c66f6a2957b/dist/pkg_bredcextensions-1.18.0-rc2.zip'
+          url='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/89b6e69f256dc21c5310ff65afae6329ca07c384/dist/pkg_bredcextensions-1.18.0-rc3.zip'
           site='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/main/updates.xml'
           xml=ET.fromstring(guest(site)).find('update')
-          assert xml.findtext('tags/tag')=='rc' and xml.findtext('version')=='1.18.0-rc2'
+          assert xml.findtext('tags/tag')=='rc' and xml.findtext('version')=='1.18.0-rc3'
           assert xml.findtext('downloads/downloadurl')==url
           data=guest(url)
-          assert hashlib.sha256(data).hexdigest()==xml.findtext('sha256')=='2666decdcfc440bb9624e877406622ad026ae0788fb1d050d78c99d4dd112ecb'
+          assert hashlib.sha256(data).hexdigest()==xml.findtext('sha256')=='ae3aa32582c74381ce93312ff180f9be81c6c8c07663018e631dfe211af4b53d'
           assert guest(url+'.sha256').decode().split()[0]==xml.findtext('sha256')
           with zipfile.ZipFile(io.BytesIO(data)) as z:
               assert z.testzip() is None
@@ -58,14 +58,14 @@ jobs:
           rm -rf /tmp/joomla/installation
           mysql -uroot -proot rmtest -e "UPDATE rm_guidedtours SET autostart=0"
           python -m pip install -q playwright
-          (cd "$GITHUB_WORKSPACE/dist" && sha256sum -c pkg_bredcextensions-1.18.0-rc1.zip.sha256 && sha256sum -c pkg_bredcextensions-1.18.0-rc2.zip.sha256)
-          php cli/joomla.php extension:install --path="$GITHUB_WORKSPACE/dist/pkg_bredcextensions-1.18.0-rc1.zip"
+          (cd "$GITHUB_WORKSPACE/dist" && sha256sum -c pkg_bredcextensions-1.18.0-rc2.zip.sha256 && sha256sum -c pkg_bredcextensions-1.18.0-rc3.zip.sha256)
+          php cli/joomla.php extension:install --path="$GITHUB_WORKSPACE/dist/pkg_bredcextensions-1.18.0-rc2.zip"
           mysql -uroot -proot rmtest <<'SQL'
           INSERT INTO rm_bredcextensions_preferences (extension_key,release_tag,defer_until) VALUES ('com_example','v1.0.0',2000000000);
           INSERT INTO rm_bredcextensions_history (recorded,administrator,extension_name,kind,operation,previous_version,target_version,installed_version,checksum,outcome,message,source) VALUES (1798200000,1,'Fixture','component','update','1.0','1.1','1.1','verified','success','retention','manual');
           SQL
-          mysqldump -uroot -proot --no-tablespaces rmtest >/tmp/rc1.sql
-          cp -a /tmp/joomla /tmp/rc1
+          mysqldump -uroot -proot --no-tablespaces rmtest >/tmp/rc2.sql
+          cp -a /tmp/joomla /tmp/rc2
           mysql -uroot -proot rmtest -e "UPDATE rm_extensions SET params=JSON_SET(IF(JSON_VALID(params),params,'{}'),'$.minimum_stability',4) WHERE element='com_installer'; UPDATE rm_update_sites SET enabled=0 WHERE location!='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/main/updates.xml';"
 
           chmod u+w configuration.php
@@ -93,7 +93,7 @@ jobs:
               page.wait_for_load_state('networkidle')
               assert db("SELECT COUNT(*) FROM rm_updates WHERE element='pkg_bredcextensions'")=='0'
               assert db("SELECT COUNT(*) FROM rm_update_sites WHERE enabled=1 AND last_check_timestamp>0")=='1'
-              print('PASS stable only skipped RC2')
+              print('PASS stable only skipped RC3')
               db("UPDATE rm_extensions SET params=JSON_SET(params,'$.minimum_stability',3) WHERE element='com_installer'; UPDATE rm_update_sites SET last_check_timestamp=0")
               page.goto(base+'index.php?option=com_installer&view=update',wait_until='networkidle')
               page.get_by_role('button',name='Check For Updates').first.click(timeout=5000)
@@ -106,18 +106,22 @@ jobs:
               print(page.locator('body').inner_text()[-900:])
               versions=db("SELECT JSON_UNQUOTE(JSON_EXTRACT(manifest_cache,'$.version')) FROM rm_extensions WHERE element IN ('pkg_bredcextensions','com_bredcextensions','mod_bredcextensions_status','bredcextensions')")
               print(versions)
-              assert versions.splitlines()==['1.18.0-rc2']*4
+              assert versions.splitlines()==['1.18.0-rc3']*4
               assert db("SELECT COUNT(*) FROM rm_scheduler_tasks WHERE type='bredcextensions.automatic' AND state=1")=='0'
               assert db("SELECT release_tag,defer_until FROM rm_bredcextensions_preferences WHERE extension_key='com_example'").split()==['v1.0.0','2000000000']
               assert db("SELECT COUNT(*) FROM rm_bredcextensions_history WHERE message='retention'")=='1'
               assert db("SELECT COUNT(*) FROM rm_update_sites WHERE enabled=1 AND name='BREDC Extension Manager'")=='1'
               print('PASS stored preferences, history, registration and disabled automation')
+              page.goto(base+'index.php?option=com_bredcextensions&section=health',wait_until='networkidle')
+              health=page.locator('body').inner_text()
+              assert '1.18.0-rc3' in health and 'Automatic updates · Disabled' in health
+              print('PASS RC3 Health screen and default disabled automation')
               print('PASS native Joomla update from channel-enabled baseline via public XML and ZIP')
           PY
           cd /tmp
           mv joomla rc2-tested
-          mv rc1 joomla
-          mysql -uroot -proot rmtest </tmp/rc1.sql
-          test "$(mysql -uroot -proot -N rmtest -e "SELECT COUNT(*) FROM rm_extensions WHERE element IN ('pkg_bredcextensions','com_bredcextensions','mod_bredcextensions_status','bredcextensions') AND JSON_UNQUOTE(JSON_EXTRACT(manifest_cache,'$.version'))='1.18.0-rc1'")" = 4
-          grep -q '1.18.0-rc1' joomla/administrator/manifests/packages/pkg_bredcextensions.xml
-          echo 'PASS isolated RC1 file and database rollback'
+          mv rc2 joomla
+          mysql -uroot -proot rmtest </tmp/rc2.sql
+          test "$(mysql -uroot -proot -N rmtest -e "SELECT COUNT(*) FROM rm_extensions WHERE element IN ('pkg_bredcextensions','com_bredcextensions','mod_bredcextensions_status','bredcextensions') AND JSON_UNQUOTE(JSON_EXTRACT(manifest_cache,'$.version'))='1.18.0-rc2'")" = 4
+          grep -q '1.18.0-rc2' joomla/administrator/manifests/packages/pkg_bredcextensions.xml
+          echo 'PASS isolated RC2 file and database rollback'

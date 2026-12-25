@@ -1,3 +1,15 @@
+# 1.18.0-rc3 · 25 December 2026
+
+For Joomla 6 test sites. Back up site files and the database together before upgrading.
+
+[Download the installable RC3 ZIP](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/89b6e69f256dc21c5310ff65afae6329ca07c384/dist/pkg_bredcextensions-1.18.0-rc3.zip)
+
+Use this ZIP in Install from URL. GitHub’s automatic source archives contain the release repository. Sites on RC2 can also check the registered Joomla update channel with release candidates enabled. Keep production sites on Stable.
+
+RC3 associates the review explanation with the heading when Skip to results focuses a product without a linked title. Linked titles retain their existing accessible description. Automatic installation stays off by default.
+
+SHA-256 `ae3aa32582c74381ce93312ff180f9be81c6c8c07663018e631dfe211af4b53d`
+
 # 1.18.0-rc2 · 25 December 2026
 
 For Joomla 6 test sites. This is a release candidate. Back up the database and files together before upgrading.
