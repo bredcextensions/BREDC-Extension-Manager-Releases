@@ -1,5 +1,9 @@
 # BREDC Extension Manager
 
+<img src="images/bredc-extension-manager.webp" alt="" width="64" height="64">
+
+[Product overview](https://bredc.com/extensions/extensions-components/bredc-extension-manager) · [Illustrated user guide](https://docs.bredc.com/extensions/extensions-components/bredc-extension-manager)
+
 **1.18.0-rc1 · Public release candidate for Joomla 6 test sites · 25 December 2026**
 
 [Download the installable source ZIP](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/1da2f49d429ec7c0acd6cd28601a472ca37ef2ee/dist/pkg_bredcextensions-1.18.0-rc1.zip) · [SHA-256](dist/pkg_bredcextensions-1.18.0-rc1.zip.sha256) · [Release notes](CHANGELOG.md) · [GPL v2 or later](COPYING.md)
