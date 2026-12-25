@@ -2,21 +2,21 @@
 
 <img src="images/bredc-extension-manager.webp" alt="" width="64" height="64">
 
-[Product overview](https://bredc.com/extensions/extensions-components/bredc-extension-manager) · [Illustrated user guide](https://docs.bredc.com/extensions/extensions-components/bredc-extension-manager)
+[Illustrated user guide](https://docs.bredc.com/extensions/extensions-components/bredc-extension-manager)
 
-**1.18.0-rc1 · Public release candidate for Joomla 6 test sites · 25 December 2026**
+**1.18.0-rc2 · Public release candidate for Joomla 6 test sites · 25 December 2026**
 
-[Download the installable source ZIP](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/1da2f49d429ec7c0acd6cd28601a472ca37ef2ee/dist/pkg_bredcextensions-1.18.0-rc1.zip) · [SHA-256](dist/pkg_bredcextensions-1.18.0-rc1.zip.sha256) · [Release notes](CHANGELOG.md) · [GPL v2 or later](COPYING.md)
+[Download the installable source ZIP](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/7f99927ef3c56aab56c98c54b30c7c66f6a2957b/dist/pkg_bredcextensions-1.18.0-rc2.zip) · [SHA-256](dist/pkg_bredcextensions-1.18.0-rc2.zip.sha256) · [Release notes](CHANGELOG.md) · [GPL v2 or later](COPYING.md)
 
 ## Install on a test site
 
 Back up files and database together. In Joomla open **System → Install → Extensions → Install from URL**. Paste this raw link and choose **Check & Install**.
 
 ```
-https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/1da2f49d429ec7c0acd6cd28601a472ca37ef2ee/dist/pkg_bredcextensions-1.18.0-rc1.zip
+https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/7f99927ef3c56aab56c98c54b30c7c66f6a2957b/dist/pkg_bredcextensions-1.18.0-rc2.zip
 ```
 
-SHA-256 is `2650fa28998cba9b0fbefce2f0f922caa10dfef1da25b90156469785caea44f7`.
+SHA-256 is `2666decdcfc440bb9624e877406622ad026ae0788fb1d050d78c99d4dd112ecb`.
 
 Open **Components → BREDC Extension Manager** and refresh the catalogue. Check System and catalogue health for the version and policies. The 12-hour catalogue check is separate from automatic installation, which defaults to off. No customer account is needed.
 

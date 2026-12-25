@@ -6,11 +6,11 @@
     <element>pkg_bredcextensions</element>
     <type>package</type>
     <client>site</client>
-    <version>1.18.0-rc1</version>
+    <version>1.18.0-rc2</version>
     <infourl title="Release candidate notes">https://github.com/bredcextensions/BREDC-Extension-Manager-Releases/blob/main/CHANGELOG.md</infourl>
-    <downloads><downloadurl type="full" format="zip">https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/1da2f49d429ec7c0acd6cd28601a472ca37ef2ee/dist/pkg_bredcextensions-1.18.0-rc1.zip</downloadurl></downloads>
+    <downloads><downloadurl type="full" format="zip">https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/7f99927ef3c56aab56c98c54b30c7c66f6a2957b/dist/pkg_bredcextensions-1.18.0-rc2.zip</downloadurl></downloads>
     <tags><tag>rc</tag></tags>
-    <sha256>2650fa28998cba9b0fbefce2f0f922caa10dfef1da25b90156469785caea44f7</sha256>
+    <sha256>2666decdcfc440bb9624e877406622ad026ae0788fb1d050d78c99d4dd112ecb</sha256>
     <maintainer>BREDC</maintainer>
     <maintainerurl>https://bredc.com/</maintainerurl>
     <targetplatform name="joomla" version="6[.]"/>
