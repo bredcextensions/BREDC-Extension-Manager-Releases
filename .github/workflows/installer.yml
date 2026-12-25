@@ -1,0 +1,47 @@
+name: Public installer checks
+on:
+  workflow_dispatch:
+  push:
+    paths: ['dist/*.zip', '.github/workflows/installer.yml']
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+      - run: |
+          set -eu
+          (cd dist && sha256sum -c *.sha256)
+          unzip -q dist/pkg_bredcextensions-1.18.0-rc3.zip -d /tmp/manager
+          cd /tmp/manager
+          unzip -q packages/com_bredcextensions.zip -d component
+          unzip -q packages/mod_bredcextensions_status.zip -d module
+          unzip -q packages/plg_task_bredcextensions.zip -d task
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          import subprocess,re
+          for path in ['pkg_bredcextensions.xml','component/bredcextensions.xml','module/mod_bredcextensions_status.xml','task/bredcextensions.xml']:
+              assert ET.parse(path).findtext('version')=='1.18.0-rc3'
+          assert ET.parse('component/admin/config.xml').find(".//field[@name='unattended']").get('default')=='0'
+          print('PASS four manifests and automatic installation default')
+          template=Path('component/admin/tmpl/catalogue/default.php').read_text()
+          assign=next(line for line in template.splitlines() if '$linkedTitle =' in line)
+          heading=re.search(r'<h3 tabindex="-1".*?</h3>',template,re.S).group()
+          for link in ['', 'https://bredc.com/index.php?option=com_content&view=article&id=75']:
+              for reason in ['', 'PRE_NEWER', 'PF_DUPLICATE']:
+                  code="""<?php $item=['product'=>$argv[1]]; $reason=$argv[2]; $noticeId='test-notice'; $e=fn($s)=>$s; """+assign+" ?>"+heading
+                  Path('test.php').write_text(code)
+                  result=subprocess.check_output(['php','test.php',link,reason],text=True)
+                  assert result.count('aria-describedby="test-notice"')==int(bool(reason))
+                  assert ('<a ' in result)==bool(link)
+                  if reason: assert ('aria-describedby' in result.split('>')[0])==bool(not link)
+          print('PASS linked and unlinked focus targets, with and without review notices')
+          PY
