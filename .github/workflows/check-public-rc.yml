@@ -1,0 +1,123 @@
+name: Verify public Joomla candidate delivery and rollback
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/check-public-rc.yml']
+permissions:
+  contents: read
+jobs:
+  anonymous:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import hashlib, time, urllib.request, xml.etree.ElementTree as ET, io, zipfile
+          def guest(url):
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(url, timeout=45) as response:
+                          assert response.status==200
+                          return response.read()
+                  except OSError:
+                      if attempt==3: raise
+                      time.sleep(12)
+          url='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/7f99927ef3c56aab56c98c54b30c7c66f6a2957b/dist/pkg_bredcextensions-1.18.0-rc2.zip'
+          site='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/main/updates.xml'
+          xml=ET.fromstring(guest(site)).find('update')
+          assert xml.findtext('tags/tag')=='rc' and xml.findtext('version')=='1.18.0-rc2'
+          assert xml.findtext('downloads/downloadurl')==url
+          data=guest(url)
+          assert hashlib.sha256(data).hexdigest()==xml.findtext('sha256')=='2666decdcfc440bb9624e877406622ad026ae0788fb1d050d78c99d4dd112ecb'
+          assert guest(url+'.sha256').decode().split()[0]==xml.findtext('sha256')
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              assert z.testzip() is None
+              assert ET.fromstring(z.read('pkg_bredcextensions.xml')).findtext('updateservers/server')==site
+          print('PASS signed-out XML, raw URL, digest and update server',len(data))
+          PY
+  native:
+    needs: anonymous
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mysqli, mbstring, intl, zip, xml, curl, gd
+      - run: |
+          set -eu
+          sudo systemctl start mysql
+          mysql -uroot -proot -e 'CREATE DATABASE rmtest'
+          mkdir /tmp/joomla
+          cd /tmp/joomla
+          curl -fsSL https://github.com/joomla/joomla-cms/releases/download/6.2.2/Joomla_6.2.2-Stable-Full_Package.zip -o /tmp/core.zip
+          unzip -q /tmp/core.zip
+          php installation/joomla.php install --site-name=Sandbox --admin-user=Tester --admin-username=rmtester --admin-password='Sandbox-Only-123456!' --admin-email=test@example.org --db-type=mysqli --db-host=127.0.0.1 --db-user=root --db-pass=root --db-name=rmtest --db-prefix=rm_ --no-interaction
+          rm -rf /tmp/joomla/installation
+          mysql -uroot -proot rmtest -e "UPDATE rm_guidedtours SET autostart=0"
+          python -m pip install -q playwright
+          (cd "$GITHUB_WORKSPACE/dist" && sha256sum -c pkg_bredcextensions-1.18.0-rc1.zip.sha256 && sha256sum -c pkg_bredcextensions-1.18.0-rc2.zip.sha256)
+          php cli/joomla.php extension:install --path="$GITHUB_WORKSPACE/dist/pkg_bredcextensions-1.18.0-rc1.zip"
+          mysql -uroot -proot rmtest <<'SQL'
+          INSERT INTO rm_bredcextensions_preferences (extension_key,release_tag,defer_until) VALUES ('com_example','v1.0.0',2000000000);
+          INSERT INTO rm_bredcextensions_history (recorded,administrator,extension_name,kind,operation,previous_version,target_version,installed_version,checksum,outcome,message,source) VALUES (1798200000,1,'Fixture','component','update','1.0','1.1','1.1','verified','success','retention','manual');
+          SQL
+          mysqldump -uroot -proot --no-tablespaces rmtest >/tmp/rc1.sql
+          cp -a /tmp/joomla /tmp/rc1
+          mysql -uroot -proot rmtest -e "UPDATE rm_extensions SET params=JSON_SET(IF(JSON_VALID(params),params,'{}'),'$.minimum_stability',4) WHERE element='com_installer'; UPDATE rm_update_sites SET enabled=0 WHERE location!='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/main/updates.xml';"
+
+          chmod u+w configuration.php
+          sed -i "s|public \$live_site = '';|public \$live_site = 'http://127.0.0.1:8181/shop';|" configuration.php
+          mkdir /tmp/webroot && ln -s /tmp/joomla /tmp/webroot/shop
+          PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8181 -t /tmp/webroot >/tmp/rm.log 2>&1 &
+          python - <<'PY'
+          import shutil
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(executable_path=shutil.which('google-chrome'))
+              page=b.new_page()
+              base='http://127.0.0.1:8181/shop/administrator/'
+              page.goto(base)
+              page.locator('#mod-login-username').fill('rmtester')
+              page.locator('input[type=password]').fill('Sandbox-Only-123456!')
+              with page.expect_navigation():
+                  page.locator('input[type=password]').press('Enter')
+              import subprocess
+              def db(sql):
+                  return subprocess.check_output(['mysql','-uroot','-proot','-N','rmtest','-e',sql],text=True).strip()
+              print(db("SELECT name,enabled FROM rm_update_sites WHERE enabled=1"))
+              page.goto(base+'index.php?option=com_installer&view=update',wait_until='networkidle')
+              page.get_by_role('button',name='Check For Updates').first.click(timeout=5000)
+              page.wait_for_load_state('networkidle')
+              assert db("SELECT COUNT(*) FROM rm_updates WHERE element='pkg_bredcextensions'")=='0'
+              assert db("SELECT COUNT(*) FROM rm_update_sites WHERE enabled=1 AND last_check_timestamp>0")=='1'
+              print('PASS stable only skipped RC2')
+              db("UPDATE rm_extensions SET params=JSON_SET(params,'$.minimum_stability',3) WHERE element='com_installer'; UPDATE rm_update_sites SET last_check_timestamp=0")
+              page.goto(base+'index.php?option=com_installer&view=update',wait_until='networkidle')
+              page.get_by_role('button',name='Check For Updates').first.click(timeout=5000)
+              page.wait_for_load_state('networkidle')
+              print(db('SELECT name,version FROM rm_updates'))
+              row=page.locator('tr').filter(has_text='BREDC Extension Manager').first
+              row.locator('input[type=checkbox]').check(timeout=8000)
+              page.get_by_role('button',name='Update',exact=True).first.click(timeout=8000)
+              page.wait_for_load_state('networkidle')
+              print(page.locator('body').inner_text()[-900:])
+              versions=db("SELECT JSON_UNQUOTE(JSON_EXTRACT(manifest_cache,'$.version')) FROM rm_extensions WHERE element IN ('pkg_bredcextensions','com_bredcextensions','mod_bredcextensions_status','bredcextensions')")
+              print(versions)
+              assert versions.splitlines()==['1.18.0-rc2']*4
+              assert db("SELECT COUNT(*) FROM rm_scheduler_tasks WHERE type='bredcextensions.automatic' AND state=1")=='0'
+              assert db("SELECT release_tag,defer_until FROM rm_bredcextensions_preferences WHERE extension_key='com_example'").split()==['v1.0.0','2000000000']
+              assert db("SELECT COUNT(*) FROM rm_bredcextensions_history WHERE message='retention'")=='1'
+              assert db("SELECT COUNT(*) FROM rm_update_sites WHERE enabled=1 AND name='BREDC Extension Manager'")=='1'
+              print('PASS stored preferences, history, registration and disabled automation')
+              print('PASS native Joomla update from channel-enabled baseline via public XML and ZIP')
+          PY
+          cd /tmp
+          mv joomla rc2-tested
+          mv rc1 joomla
+          mysql -uroot -proot rmtest </tmp/rc1.sql
+          test "$(mysql -uroot -proot -N rmtest -e "SELECT COUNT(*) FROM rm_extensions WHERE element IN ('pkg_bredcextensions','com_bredcextensions','mod_bredcextensions_status','bredcextensions') AND JSON_UNQUOTE(JSON_EXTRACT(manifest_cache,'$.version'))='1.18.0-rc1'")" = 4
+          grep -q '1.18.0-rc1' joomla/administrator/manifests/packages/pkg_bredcextensions.xml
+          echo 'PASS isolated RC1 file and database rollback'
