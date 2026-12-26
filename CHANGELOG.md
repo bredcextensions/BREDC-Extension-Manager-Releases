@@ -1,3 +1,13 @@
+# 1.18.0-rc15 · 26 December 2026
+
+[Download the Joomla 6 installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/8f6e1f573dc79d124831cea898fcf811ef7c9c48/dist/pkg_bredcextensions-1.18.0-rc15.zip)
+
+RC15 checks all five Shortlinks 0.4.0 package records, including the editor button and scheduled task. Older three-record packages remain supported. Disabled plugins stay disabled. Review installed test versions manually before moving to stable.
+
+Automatic installation is off by default. Back up files and database together before testing.
+
+SHA-256 `75f03b8ca7a5a35e4fd6dd74445518e1215cc74d412cde205c2aa48ec0aebe58`
+
 # 1.18.0-rc14 · 26 December 2026
 
 For Joomla 6 test sites. Back up files and database before installing.
