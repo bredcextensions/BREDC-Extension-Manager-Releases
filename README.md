@@ -4,19 +4,19 @@
 
 [Illustrated user guide](https://docs.bredc.com/extensions/extensions-components/bredc-extension-manager)
 
-**1.18.0-rc12 · Public release candidate for Joomla 6 test sites · 26 December 2026**
+**1.18.0-rc13 · Public release candidate for Joomla 6 test sites · 26 December 2026**
 
-[Download the installable source ZIP](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/8436123433d78a61846c8f8495b3a5c262053f11/dist/pkg_bredcextensions-1.18.0-rc12.zip) · [SHA-256](dist/pkg_bredcextensions-1.18.0-rc12.zip.sha256) · [Release notes](CHANGELOG.md) · [GPL v2 or later](COPYING.md)
+[Download the installable source ZIP](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/b6e980a394a69f59d191b400528a2e64ea1e5a4c/dist/pkg_bredcextensions-1.18.0-rc13.zip) · [SHA-256](dist/pkg_bredcextensions-1.18.0-rc13.zip.sha256) · [Release notes](CHANGELOG.md) · [GPL v2 or later](COPYING.md)
 
 ## Install on a test site
 
 Back up files and database together. In Joomla open **System → Install → Extensions → Install from URL**. Paste this raw link and choose **Check & Install**.
 
 ```
-https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/8436123433d78a61846c8f8495b3a5c262053f11/dist/pkg_bredcextensions-1.18.0-rc12.zip
+https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/b6e980a394a69f59d191b400528a2e64ea1e5a4c/dist/pkg_bredcextensions-1.18.0-rc13.zip
 ```
 
-SHA-256 is `948ac94b4d6173b362a1cd06b4223c535779349c8fcca79d73c1a681efa3718b`.
+SHA-256 is `6b7ccd4c8c19e0494311d94380263cbcb569baad66bac39e60a35221b4648604`.
 
 Open **Components → BREDC Extension Manager** and refresh the catalogue. Check System and catalogue health for the version and policies. The 12-hour catalogue check is separate from automatic installation, which defaults to off. No customer account is needed.
 
