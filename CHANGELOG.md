@@ -1,3 +1,15 @@
+# 1.18.0-rc14 · 26 December 2026
+
+For Joomla 6 test sites. Back up files and database before installing.
+
+RC14 aligns the status, version, details and action columns when only some catalogue rows offer Reinstall. Compact screens retain the stacked layout. Automatic installation remains off by default.
+
+[Download the Joomla installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/979f55202c97277faa6b641da43b0a90c06b9296/dist/pkg_bredcextensions-1.18.0-rc14.zip)
+
+SHA-256 `f1044cca8bb625fd0276123f4f30d5ce381400eb2c514a3a883e629f438f16c8`
+
+Use Install from URL or select Release Candidate stability on a test site to upgrade from RC13. Stable-only sites skip this candidate.
+
 # 1.18.0-rc13 · 26 December 2026
 
 For Joomla 6 test sites. Back up files and database before installing.
