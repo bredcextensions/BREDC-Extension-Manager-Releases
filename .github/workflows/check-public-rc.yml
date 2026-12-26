@@ -119,6 +119,15 @@ jobs:
                           assert not data
                       download.delete()
                   return snapshot
+              import time, urllib.request, xml.etree.ElementTree as ET
+              feed='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/main/updates.xml'
+              for attempt in range(16):
+                  with urllib.request.urlopen(feed,timeout=30) as response:
+                      served=ET.fromstring(response.read()).findtext('update/version')
+                  print('Native runner sees',served,flush=True)
+                  if served!='1.18.0-rc13': break
+                  time.sleep(20)
+              assert served=='1.18.0-rc14'
               before_history=check_history()
               print('PASS RC13 history table, filters and CSV')
               print(db("SELECT name,enabled FROM rm_update_sites WHERE enabled=1"))
@@ -132,7 +141,8 @@ jobs:
               page.goto(base+'index.php?option=com_installer&view=update',wait_until='networkidle')
               page.get_by_role('button',name='Check For Updates').first.click(timeout=5000)
               page.wait_for_load_state('networkidle')
-              assert db("SELECT version FROM rm_updates WHERE element='pkg_bredcextensions'")=='1.18.0-rc14'
+              offer=db("SELECT version FROM rm_updates WHERE element='pkg_bredcextensions'")
+              assert offer=='1.18.0-rc14',repr(offer)
               print('PASS RC13 offered exactly one RC14 update')
               row=page.locator('tr').filter(has_text='BREDC Extension Manager').first
               row.locator('input[type=checkbox]').check(timeout=8000)
