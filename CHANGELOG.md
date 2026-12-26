@@ -1,3 +1,11 @@
+# 1.18.0-rc19 · 26 December 2026
+
+[Download the Joomla 6 installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/8965c151a9bd41b526c6c8be05a909094a902305/dist/pkg_bredcextensions-1.18.0-rc19.zip)
+
+Publisher backup and breaking-change warnings now appear separately. Each warning is linked to the red Update button alongside version information and the manual review notice where applicable. Automatic installation remains off by default. Back up files and database before testing.
+
+SHA-256 `df62e15ba6b0a3587d8a9263539c5533e0ae0223879e9a639d0fa68762feb650`
+
 # 1.18.0-rc18 · 26 December 2026
 
 [Download the Joomla 6 installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/065c21356d5f8e241c085be89f0d1e19c42c7b97/dist/pkg_bredcextensions-1.18.0-rc18.zip)
