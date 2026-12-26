@@ -18,7 +18,7 @@ jobs:
       - run: |
           set -eu
           (cd dist && sha256sum -c *.sha256)
-          unzip -q dist/pkg_bredcextensions-1.18.0-rc4.zip -d /tmp/manager
+          unzip -q dist/pkg_bredcextensions-1.18.0-rc5.zip -d /tmp/manager
           cd /tmp/manager
           unzip -q packages/com_bredcextensions.zip -d component
           unzip -q packages/mod_bredcextensions_status.zip -d module
@@ -29,7 +29,7 @@ jobs:
           from xml.etree import ElementTree as ET
           import subprocess,re
           for path in ['pkg_bredcextensions.xml','component/bredcextensions.xml','module/mod_bredcextensions_status.xml','task/bredcextensions.xml']:
-              assert ET.parse(path).findtext('version')=='1.18.0-rc4'
+              assert ET.parse(path).findtext('version')=='1.18.0-rc5'
           assert ET.parse('component/admin/config.xml').find(".//field[@name='unattended']").get('default')=='0'
           print('PASS four manifests and automatic installation default')
           template=Path('component/admin/tmpl/catalogue/default.php').read_text()
