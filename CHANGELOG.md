@@ -1,3 +1,15 @@
+# 1.18.0-rc7 · 26 December 2026
+
+For Joomla 6 test sites. Back up files and database before installing.
+
+RC7 lets you close and reopen the package report and retry Copy while the previous request is still pending. A delayed result from the earlier request cannot unlock the new button state, replace its status or move focus. Automatic installation remains off by default.
+
+[Download the Joomla installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/9c47789f42f252bc0afc99d6aec8bd46cce6b288/dist/pkg_bredcextensions-1.18.0-rc7.zip)
+
+SHA-256 `edf791fa250f914dcdb3fedb1f459a51755f8dd17698c298807d047704c30989`
+
+Use Install from URL with the installer link, or select Release Candidate stability on a test site to upgrade from RC6. Stable-only sites skip this candidate.
+
 # 1.18.0-rc6 · 26 December 2026
 
 For Joomla 6 test sites. Back up files and database before installing.
