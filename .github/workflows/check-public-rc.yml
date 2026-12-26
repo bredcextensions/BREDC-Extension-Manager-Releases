@@ -308,8 +308,20 @@ jobs:
           if ($v==='0.4.0') {
             $missing=array_filter($rows,fn($r)=>$r['element']!=='bredclinkcare');
             assert(Inventory::packageState($missing)==='INCOMPLETE');
-            foreach($rows as &$row) if($row['element']==='bredclinkbutton') $row['package_id']=999999;
-            assert(Inventory::packageState($rows)==='PACKAGE_MISMATCH');
+            $bad=$rows;
+            foreach($bad as &$row) if($row['element']==='bredclinkbutton') $row['package_id']=999999;
+            unset($row);
+            assert(Inventory::packageState($bad,$detail)==='INCOMPLETE' && $detail[3]['issues']===['LINK']);
+            foreach($rows as &$row) if($row['element']==='bredclinkcare') $row['manifest_cache']=json_encode(['version'=>'0.3.1']);
+            unset($row);
+            assert(Inventory::packageState($rows,$detail)==='PACKAGE_MISMATCH' && $detail[4]['issues']===['VERSION']);
+            $item=['type'=>'component','element'=>'com_bredcshortlinks','folder'=>'','client'=>1,'tag'=>'v0.4.0','download'=>'fixture'];
+            foreach(['0.4.0-beta4'=>'PRE_REVIEW','0.4.0-RC2'=>'PRE_REVIEW','0.5.0-beta1'=>'PRE_NEWER'] as $test=>$code) {
+              $installed=$item+['enabled'=>1,'manifest_cache'=>json_encode(['version'=>$test])];
+              $match=Inventory::match([$item],[$installed])[0];
+              assert($match['reviewCode']===$code && Inventory::action($match)==='');
+            }
+            echo "PASS missing member, broken link, version mismatch and prerelease protection\n";
           }
           echo "PASS Shortlinks $v integrity and disabled preference\n";
           PHP
