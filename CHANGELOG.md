@@ -1,3 +1,15 @@
+# 1.18.0-rc12 · 26 December 2026
+
+For Joomla 6 test sites. Back up files and database before installing.
+
+RC12 retains RC11 functionality and the four creation dates. Verification now checks the exact history CSV columns and confirms that the isolated rollback retains history, preferences and disabled automation. Automatic installation remains off by default.
+
+[Download the Joomla installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/8436123433d78a61846c8f8495b3a5c262053f11/dist/pkg_bredcextensions-1.18.0-rc12.zip)
+
+SHA-256 `948ac94b4d6173b362a1cd06b4223c535779349c8fcca79d73c1a681efa3718b`
+
+Use Install from URL with the installer link or select Release Candidate stability on a test site to upgrade from RC11. Stable-only sites skip this candidate.
+
 # 1.18.0-rc11 · 26 December 2026
 
 For Joomla 6 test sites. Back up files and database before installing.
