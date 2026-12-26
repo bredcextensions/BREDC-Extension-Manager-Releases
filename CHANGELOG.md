@@ -1,3 +1,15 @@
+# 1.18.0-rc6 · 26 December 2026
+
+For Joomla 6 test sites. Back up files and database before installing.
+
+RC6 prevents a pending copy request from announcing an outdated result or moving focus to the report after a rapid close and reopen. A new copy still works immediately. Automatic installation remains off by default.
+
+[Download the Joomla installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/cb977276d75379ec6e1d24739018e6928a3ae7b9/dist/pkg_bredcextensions-1.18.0-rc6.zip)
+
+SHA-256 `08f901073832012bdded0459f70aa55e9fc70423ae0c255b40ad565237045475`
+
+Use Install from URL with the installer link, or select Release Candidate stability on a test site to upgrade from RC5. Stable-only sites skip this candidate.
+
 # 1.18.0-rc5 · 26 December 2026
 
 For Joomla 6 test sites. Back up files and database together before upgrading.
