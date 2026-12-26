@@ -122,8 +122,14 @@ jobs:
               import time, urllib.request, xml.etree.ElementTree as ET
               feed='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/main/updates.xml'
               for attempt in range(16):
-                  with urllib.request.urlopen(feed,timeout=30) as response:
-                      served=ET.fromstring(response.read()).findtext('update/version')
+                  try:
+                      with urllib.request.urlopen(feed,timeout=30) as response:
+                          served=ET.fromstring(response.read()).findtext('update/version')
+                  except OSError as err:
+                      print('Public feed temporarily unavailable',str(err),flush=True)
+                      if attempt==15: raise
+                      time.sleep(15)
+                      continue
                   print('Native runner sees',served,flush=True)
                   if served!='1.18.0-rc13': break
                   time.sleep(20)
