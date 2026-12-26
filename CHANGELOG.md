@@ -1,3 +1,9 @@
+# 1.18.0-rc20 · 26 December 2026
+
+[Download the Joomla 6 installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/19c2a662c818a8c9ba6025562217cec8c8b78466/dist/pkg_bredcextensions-1.18.0-rc20.zip)
+
+Upgrade verification candidate for RC19 users. No behaviour changes. Automatic installation remains off by default. The delivery check now validates all four packaged manifest versions and dates before installation.
+
 # 1.18.0-rc19 · 26 December 2026
 
 [Download the Joomla 6 installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/8965c151a9bd41b526c6c8be05a909094a902305/dist/pkg_bredcextensions-1.18.0-rc19.zip)
