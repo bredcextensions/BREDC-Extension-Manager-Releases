@@ -1,3 +1,11 @@
+# 1.18.0-rc17 · 26 December 2026
+
+[Download the Joomla 6 installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/82d530c4dd69618746ed40b59dfe801285fada79/dist/pkg_bredcextensions-1.18.0-rc17.zip)
+
+Individual **Update** and **Oppdater** buttons now use red with white text and darker hover and pressed states. Install, Reinstall and Refresh catalogue keep their existing colours. Automatic installation remains off by default. Back up files and database before testing.
+
+SHA-256 `563fbe9bdec9aa0b3b58e4e97377bd85bbdf102dba74b81fee335f71cb40ab3d`
+
 # 1.18.0-rc16 · 26 December 2026
 
 [Download the Joomla 6 installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/429c9d01b564ed36d5a045d987ab973e57c793f4/dist/pkg_bredcextensions-1.18.0-rc16.zip)
