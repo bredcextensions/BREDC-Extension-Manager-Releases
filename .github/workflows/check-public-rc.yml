@@ -21,17 +21,17 @@ jobs:
                   except OSError:
                       if attempt==3: raise
                       time.sleep(12)
-          url='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/e9e590bb60540ee208f38dbf783a8cc8f9bea505/dist/pkg_bredcextensions-1.18.0-rc4.zip'
+          url='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/7d6d003df74c2ff3b009101eac9acb58cad32696/dist/pkg_bredcextensions-1.18.0-rc5.zip'
           site='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/main/updates.xml'
           for attempt in range(16):
               xml=ET.fromstring(guest(site)).find('update')
-              if xml.findtext('version')!='1.18.0-rc3': break
+              if xml.findtext('version')!='1.18.0-rc4': break
               print('Previous candidate still served, waiting for public XML refresh',flush=True)
               time.sleep(20)
-          assert xml.findtext('tags/tag')=='rc' and xml.findtext('version')=='1.18.0-rc4'
+          assert xml.findtext('tags/tag')=='rc' and xml.findtext('version')=='1.18.0-rc5'
           assert xml.findtext('downloads/downloadurl')==url
           data=guest(url)
-          assert hashlib.sha256(data).hexdigest()==xml.findtext('sha256')=='59ef0f851929e84ecbb4740953d19428792c6f0873f9e740ce0464f06d6e57b8'
+          assert hashlib.sha256(data).hexdigest()==xml.findtext('sha256')=='d464eb6fc6d4d0305bed632dce9155f968cdade70a7a8c45df492746ef3c4ede'
           assert guest(url+'.sha256').decode().split()[0]==xml.findtext('sha256')
           with zipfile.ZipFile(io.BytesIO(data)) as z:
               assert z.testzip() is None
@@ -62,14 +62,14 @@ jobs:
           rm -rf /tmp/joomla/installation
           mysql -uroot -proot rmtest -e "UPDATE rm_guidedtours SET autostart=0"
           python -m pip install -q playwright
-          (cd "$GITHUB_WORKSPACE/dist" && sha256sum -c pkg_bredcextensions-1.18.0-rc3.zip.sha256 && sha256sum -c pkg_bredcextensions-1.18.0-rc4.zip.sha256)
-          php cli/joomla.php extension:install --path="$GITHUB_WORKSPACE/dist/pkg_bredcextensions-1.18.0-rc3.zip"
+          (cd "$GITHUB_WORKSPACE/dist" && sha256sum -c pkg_bredcextensions-1.18.0-rc4.zip.sha256 && sha256sum -c pkg_bredcextensions-1.18.0-rc5.zip.sha256)
+          php cli/joomla.php extension:install --path="$GITHUB_WORKSPACE/dist/pkg_bredcextensions-1.18.0-rc4.zip"
           mysql -uroot -proot rmtest <<'SQL'
           INSERT INTO rm_bredcextensions_preferences (extension_key,release_tag,defer_until) VALUES ('com_example','v1.0.0',2000000000);
           INSERT INTO rm_bredcextensions_history (recorded,administrator,extension_name,kind,operation,previous_version,target_version,installed_version,checksum,outcome,message,source) VALUES (1798200000,1,'Fixture','component','update','1.0','1.1','1.1','verified','success','retention','manual');
           SQL
-          mysqldump -uroot -proot --no-tablespaces rmtest >/tmp/rc3.sql
-          cp -a /tmp/joomla /tmp/rc3
+          mysqldump -uroot -proot --no-tablespaces rmtest >/tmp/rc4.sql
+          cp -a /tmp/joomla /tmp/rc4
           mysql -uroot -proot rmtest -e "UPDATE rm_extensions SET params=JSON_SET(IF(JSON_VALID(params),params,'{}'),'$.minimum_stability',4) WHERE element='com_installer'; UPDATE rm_update_sites SET enabled=0 WHERE location!='https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/main/updates.xml';"
 
           chmod u+w configuration.php
@@ -97,7 +97,7 @@ jobs:
               page.wait_for_load_state('networkidle')
               assert db("SELECT COUNT(*) FROM rm_updates WHERE element='pkg_bredcextensions'")=='0'
               assert db("SELECT COUNT(*) FROM rm_update_sites WHERE enabled=1 AND last_check_timestamp>0")=='1'
-              print('PASS stable only skipped RC4')
+              print('PASS stable only skipped RC5')
               db("UPDATE rm_extensions SET params=JSON_SET(params,'$.minimum_stability',3) WHERE element='com_installer'; UPDATE rm_update_sites SET last_check_timestamp=0")
               page.goto(base+'index.php?option=com_installer&view=update',wait_until='networkidle')
               page.get_by_role('button',name='Check For Updates').first.click(timeout=5000)
@@ -110,7 +110,7 @@ jobs:
               print(page.locator('body').inner_text()[-900:])
               versions=db("SELECT JSON_UNQUOTE(JSON_EXTRACT(manifest_cache,'$.version')) FROM rm_extensions WHERE element IN ('pkg_bredcextensions','com_bredcextensions','mod_bredcextensions_status','bredcextensions')")
               print(versions)
-              assert versions.splitlines()==['1.18.0-rc4']*4
+              assert versions.splitlines()==['1.18.0-rc5']*4
               assert db("SELECT COUNT(*) FROM rm_scheduler_tasks WHERE type='bredcextensions.automatic' AND state=1")=='0'
               assert db("SELECT release_tag,defer_until FROM rm_bredcextensions_preferences WHERE extension_key='com_example'").split()==['v1.0.0','2000000000']
               assert db("SELECT COUNT(*) FROM rm_bredcextensions_history WHERE message='retention'")=='1'
@@ -118,14 +118,49 @@ jobs:
               print('PASS stored preferences, history, registration and disabled automation')
               page.goto(base+'index.php?option=com_bredcextensions&section=health',wait_until='networkidle')
               health=page.locator('body').inner_text()
-              assert '1.18.0-rc4' in health and 'Automatic updates · Disabled' in health
-              print('PASS RC4 Health screen and default disabled automation')
+              assert '1.18.0-rc5' in health and 'Automatic updates · Disabled' in health
+              print('PASS RC5 Health screen and default disabled automation')
+              # Run the installed JavaScript against an isolated two-control fixture.
+              from pathlib import Path
+              script=Path('media/com_bredcextensions/js/report.js')
+              assert script.is_file()
+              probe=b.new_page()
+              probe.goto('http://127.0.0.1:8181/shop/')
+              probe.context.grant_permissions(['clipboard-read','clipboard-write'])
+              for locale,report in [('en-GB','Package report'),('nb-NO','Pakkerapport')]:
+                  probe.set_content(f'<html lang="{locale}"><details open><summary>Details</summary><div class="bem-report-copy" data-success="copied" data-manual="manual" data-retry="retry"><button hidden>Copy</button><textarea readonly>{report}</textarea><span role="status"></span></div></details><button id="other">Other</button></html>')
+                  probe.add_script_tag(path=str(script))
+                  copy=probe.locator('.bem-report-copy button')
+                  status=probe.locator('[role=status]')
+                  copy.press('Enter')
+                  probe.get_by_text('copied',exact=True).wait_for(timeout=3000)
+                  assert probe.evaluate('navigator.clipboard.readText()')==report
+                  probe.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>new Promise((resolve,reject)=>{window.finish=resolve;window.deny=reject})}})")
+                  for outcome in ['finish','deny']:
+                      copy.press('Space')
+                      probe.locator('summary').click()
+                      probe.wait_for_function("!document.querySelector('details').open")
+                      probe.evaluate("() => new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))")
+                      probe.locator('summary').click()
+                      probe.locator('#other').focus()
+                      probe.evaluate('window.'+outcome+'()')
+                      probe.wait_for_function("!document.querySelector('.bem-report-copy button').hasAttribute('aria-disabled')")
+                      assert status.inner_text()=='' and probe.evaluate("document.activeElement.id")=='other'
+                  copy.press('Enter')
+                  probe.locator('#other').focus()
+                  probe.evaluate('window.deny()')
+                  assert status.inner_text()=='retry' and probe.evaluate('document.activeElement.id')=='other'
+                  copy.press('Enter')
+                  probe.evaluate('window.deny()')
+                  assert status.inner_text()=='manual' and probe.locator('textarea').evaluate('e=>document.activeElement===e && e.selectionStart===0 && e.selectionEnd===e.value.length')
+                  probe.evaluate('delete navigator.clipboard')
+                  print('PASS installed clipboard JS in Chrome',locale)
               print('PASS native Joomla update from channel-enabled baseline via public XML and ZIP')
           PY
           cd /tmp
-          mv joomla rc3-tested
-          mv rc3 joomla
-          mysql -uroot -proot rmtest </tmp/rc3.sql
-          test "$(mysql -uroot -proot -N rmtest -e "SELECT COUNT(*) FROM rm_extensions WHERE element IN ('pkg_bredcextensions','com_bredcextensions','mod_bredcextensions_status','bredcextensions') AND JSON_UNQUOTE(JSON_EXTRACT(manifest_cache,'$.version'))='1.18.0-rc3'")" = 4
-          grep -q '1.18.0-rc3' joomla/administrator/manifests/packages/pkg_bredcextensions.xml
-          echo 'PASS isolated RC3 file and database rollback'
+          mv joomla rc4-tested
+          mv rc4 joomla
+          mysql -uroot -proot rmtest </tmp/rc4.sql
+          test "$(mysql -uroot -proot -N rmtest -e "SELECT COUNT(*) FROM rm_extensions WHERE element IN ('pkg_bredcextensions','com_bredcextensions','mod_bredcextensions_status','bredcextensions') AND JSON_UNQUOTE(JSON_EXTRACT(manifest_cache,'$.version'))='1.18.0-rc4'")" = 4
+          grep -q '1.18.0-rc4' joomla/administrator/manifests/packages/pkg_bredcextensions.xml
+          echo 'PASS isolated RC4 file and database rollback'

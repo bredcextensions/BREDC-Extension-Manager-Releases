@@ -1,3 +1,15 @@
+# 1.18.0-rc5 · 26 December 2026
+
+For Joomla 6 test sites. Back up files and database together before upgrading.
+
+[Download the installable RC5 ZIP](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/7d6d003df74c2ff3b009101eac9acb58cad32696/dist/pkg_bredcextensions-1.18.0-rc5.zip)
+
+Use this ZIP in Install from URL. RC4 sites with the registered update channel can check for release candidates. Keep production sites on Stable.
+
+Closing the package report now clears its previous copy message. If an earlier clipboard request finishes after reopening, its result no longer changes focus, selects text or displays an outdated message. Automatic installation stays off by default.
+
+SHA-256 `d464eb6fc6d4d0305bed632dce9155f968cdade70a7a8c45df492746ef3c4ede`
+
 # 1.18.0-rc4 · 26 December 2026
 
 For Joomla 6 test sites. Back up files and database together before upgrading.
