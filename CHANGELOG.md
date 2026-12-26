@@ -1,3 +1,15 @@
+# 1.18.0-rc8 · 26 December 2026
+
+For Joomla 6 test sites. Back up files and database before installing.
+
+If clipboard access is denied after you switch tabs or leave the browser, RC8 keeps the report from taking focus and shows manual copy guidance. With the report still active, the usual keyboard fallback selects the text. Automatic installation remains off by default.
+
+[Download the Joomla installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/b7a3a28c8dc6adb3d422951bbde7f3006cd4ad76/dist/pkg_bredcextensions-1.18.0-rc8.zip)
+
+SHA-256 `8a05c079215d846b9bda44b466f4fb70e0d73f98a90060dfda10bbfb2cbe107d`
+
+Use Install from URL with the installer link, or select Release Candidate stability on a test site to upgrade from RC7. Stable-only sites skip this candidate.
+
 # 1.18.0-rc7 · 26 December 2026
 
 For Joomla 6 test sites. Back up files and database before installing.
