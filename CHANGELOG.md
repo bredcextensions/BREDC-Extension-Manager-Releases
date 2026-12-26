@@ -1,3 +1,15 @@
+# 1.18.0-rc11 · 26 December 2026
+
+For Joomla 6 test sites. Back up files and database before installing.
+
+RC11 supplies the build date (2026-12-26) for the package, administrator component, status module and task plugin so Joomla can display it in the Date column. Automatic installation remains off by default.
+
+[Download the Joomla installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/5e0eb818c5d45a723d0bd5bd1eacbf19232bbdc6/dist/pkg_bredcextensions-1.18.0-rc11.zip)
+
+SHA-256 `9f025f728d80832d95b7846647c7afac53962e946f1dc27830db319b6f1e47fb`
+
+Use Install from URL with the installer link or select Release Candidate stability on a test site to upgrade from RC10. Stable-only sites skip this candidate.
+
 # 1.18.0-rc10 · 26 December 2026
 
 For Joomla 6 test sites. Back up files and database before installing.
