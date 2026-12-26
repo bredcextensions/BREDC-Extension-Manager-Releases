@@ -1,3 +1,15 @@
+# 1.18.0-rc9 · 26 December 2026
+
+For Joomla 6 test sites. Back up files and database before installing.
+
+RC9 is a verification release with the same runtime behaviour as RC8. The upgrade tests now compare installation history before and after the native update and check the filtered CSV export with matching and empty results. Automatic installation remains off by default.
+
+[Download the Joomla installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/8dff673c57ab2bbd97c7f7e44f63bb09e2fe5d23/dist/pkg_bredcextensions-1.18.0-rc9.zip)
+
+SHA-256 `f679900f92584e7a5406f4c3cf0996fce99423f77ad802e5a3f4420190e12767`
+
+Use Install from URL with the installer link, or select Release Candidate stability on a test site to upgrade from RC8. Stable-only sites skip this candidate.
+
 # 1.18.0-rc8 · 26 December 2026
 
 For Joomla 6 test sites. Back up files and database before installing.
