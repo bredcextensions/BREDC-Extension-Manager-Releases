@@ -1,3 +1,15 @@
+# 1.18.0-rc10 · 26 December 2026
+
+For Joomla 6 test sites. Back up files and database before installing.
+
+RC10 keeps RC9 functionality unchanged. This release verifies Joomla’s transition from RC9 to a two-digit release candidate, including a fresh update check after installation. Automatic installation remains off by default.
+
+[Download the Joomla installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/c7246d2ef2ecb07bb830ee14bef472d2ef6ffbe9/dist/pkg_bredcextensions-1.18.0-rc10.zip)
+
+SHA-256 `a82e18a762b23ddee4707db9cae62e4d90b867f0c8f2e6407223eaea8f6d5873`
+
+Use Install from URL with the installer link or select Release Candidate stability on a test site to upgrade from RC9. Stable-only sites skip this candidate.
+
 # 1.18.0-rc9 · 26 December 2026
 
 For Joomla 6 test sites. Back up files and database before installing.
