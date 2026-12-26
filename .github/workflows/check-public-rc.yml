@@ -319,7 +319,7 @@ jobs:
               b.close()
           PY
           eid=$(mysql -uroot -proot -N rmtest -e "SELECT extension_id FROM rm_extensions WHERE element='pkg_bredcshortlinks'")
-          php cli/joomla.php extension:remove "$eid"
+          printf 'yes\n' | php cli/joomla.php extension:remove "$eid"
           for version in 0.3.1 0.4.0; do
             file="pkg_bredcshortlinks-$version.zip"
             curl -fsSL --retry 3 "https://github.com/bredcextensions/bredc_shortlinks/releases/download/v$version/$file" -o "/tmp/$file"
