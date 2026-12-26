@@ -1,3 +1,11 @@
+# 1.18.0-rc16 · 26 December 2026
+
+[Download the Joomla 6 installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/429c9d01b564ed36d5a045d987ab973e57c793f4/dist/pkg_bredcextensions-1.18.0-rc16.zip)
+
+An administrator can now choose **Update** (**Oppdater**) on a release candidate’s catalogue row when the publisher offers the matching stable version. Review the release notes and back up files and database first. This is an individual operation. Bulk and automatic updates still exclude prereleases. Alpha, beta, downgrade and different-version transitions remain blocked. Automatic installation defaults to off.
+
+SHA-256 `d6f0741c89e468e655d886b4a0bad25cbf739577f5f486534925715ad9be9c04`
+
 # 1.18.0-rc15 · 26 December 2026
 
 [Download the Joomla 6 installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/8f6e1f573dc79d124831cea898fcf811ef7c9c48/dist/pkg_bredcextensions-1.18.0-rc15.zip)
