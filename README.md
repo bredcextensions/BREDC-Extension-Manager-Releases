@@ -4,23 +4,23 @@
 
 [Illustrated user guide](https://docs.bredc.com/extensions/extensions-components/bredc-extension-manager)
 
-**1.18.0-rc20 · Public release candidate for Joomla 6 test sites · 26 December 2026**
+**1.18.0 Stable · Joomla 6 · 30 December 2026**
 
-[Download the installable source ZIP](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/19c2a662c818a8c9ba6025562217cec8c8b78466/dist/pkg_bredcextensions-1.18.0-rc20.zip) · [SHA-256](dist/pkg_bredcextensions-1.18.0-rc20.zip.sha256) · [Release notes](CHANGELOG.md) · [GPL v2 or later](COPYING.md)
+[Download the Joomla installer ZIP](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/209ad52ea74e3604dd309425d54768828021bbd8/dist/pkg_bredcextensions-1.18.0.zip) · [SHA-256](dist/pkg_bredcextensions-1.18.0.zip.sha256) · [Release notes](CHANGELOG.md) · [GPL v2 or later](COPYING.md)
 
-## Install on a test site
+## Installation and updates
 
 Back up files and database together. In Joomla open **System → Install → Extensions → Install from URL**. Paste this raw link and choose **Check & Install**.
 
 ```
-https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/19c2a662c818a8c9ba6025562217cec8c8b78466/dist/pkg_bredcextensions-1.18.0-rc20.zip
+https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/209ad52ea74e3604dd309425d54768828021bbd8/dist/pkg_bredcextensions-1.18.0.zip
 ```
 
-SHA-256 is `24df34fff57cf20a07c9039479147d463bdd0b9dd443fcbc810db1982de5f324`.
+SHA-256 is `d1fee8bfc1ba39d37f1d9b23f227c2fb2b9529e42e84bef159922ef0958d5bfa`.
 
 Open **Components → BREDC Extension Manager** and refresh the catalogue. Check System and catalogue health for the version and policies. The 12-hour catalogue check is separate from automatic installation, which defaults to off. No customer account is needed.
 
-This candidate registers [Joomla update XML](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/main/updates.xml). Earlier private builds need a manual upgrade first. Keep production sites on stable updates. Uninstalling the package removes manager history and settings. Restore the matching files and database backup for a full rollback.
+The package registers [Joomla update XML](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/main/updates.xml). Earlier private builds need a manual upgrade first. Keep production sites on stable updates. Uninstalling the package removes manager history and settings. Restore the matching files and database backup for a full rollback.
 
 ## Data and support
 

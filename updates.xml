@@ -2,15 +2,15 @@
 <updates>
   <update>
     <name>BREDC Extension Manager</name>
-    <description>Public test release for Joomla 6. Back up before installing.</description>
+    <description>Stable release for Joomla 6. Back up before installing.</description>
     <element>pkg_bredcextensions</element>
     <type>package</type>
     <client>site</client>
-    <version>1.18.0-rc20</version>
-    <infourl title="Release candidate notes">https://github.com/bredcextensions/BREDC-Extension-Manager-Releases/blob/main/CHANGELOG.md</infourl>
-    <downloads><downloadurl type="full" format="zip">https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/19c2a662c818a8c9ba6025562217cec8c8b78466/dist/pkg_bredcextensions-1.18.0-rc20.zip</downloadurl></downloads>
-    <tags><tag>rc</tag></tags>
-    <sha256>24df34fff57cf20a07c9039479147d463bdd0b9dd443fcbc810db1982de5f324</sha256>
+    <version>1.18.0</version>
+    <infourl title="Release notes">https://github.com/bredcextensions/BREDC-Extension-Manager-Releases/blob/main/CHANGELOG.md</infourl>
+    <downloads><downloadurl type="full" format="zip">https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/209ad52ea74e3604dd309425d54768828021bbd8/dist/pkg_bredcextensions-1.18.0.zip</downloadurl></downloads>
+    <tags><tag>stable</tag></tags>
+    <sha256>d1fee8bfc1ba39d37f1d9b23f227c2fb2b9529e42e84bef159922ef0958d5bfa</sha256>
     <maintainer>BREDC</maintainer>
     <maintainerurl>https://bredc.com/</maintainerurl>
     <targetplatform name="joomla" version="6[.]"/>

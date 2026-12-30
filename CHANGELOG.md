@@ -1,3 +1,15 @@
+# 1.18.0 Stable · 30 December 2026
+
+[Download the Joomla 6 installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/209ad52ea74e3604dd309425d54768828021bbd8/dist/pkg_bredcextensions-1.18.0.zip) · [SHA-256](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/209ad52ea74e3604dd309425d54768828021bbd8/dist/pkg_bredcextensions-1.18.0.zip.sha256) · [User guide](https://docs.bredc.com/extensions/extensions-components/bredc-extension-manager)
+
+Manage BREDC extensions in Joomla 6. Compare installed versions, review compatibility and backup warnings, and check installation history. This release improves keyboard focus, scrolling and compact layouts in the catalogue and History. It includes English and Norwegian Bokmål.
+
+Back up files and database together before updating. Install **pkg_bredcextensions-1.18.0.zip** through Joomla. GitHub’s automatic source archives contain the repository and are unsuitable for installation. Automatic installation and outgoing notifications default to off. Review existing settings after upgrading.
+
+Some screen readers can miss review notices on first focus. Read the visible notice before acting. Physical mobile screen-reader checks and the full server compatibility matrix remain incomplete.
+
+SHA-256 `d1fee8bfc1ba39d37f1d9b23f227c2fb2b9529e42e84bef159922ef0958d5bfa`
+
 # 1.18.0-rc20 · 26 December 2026
 
 [Download the Joomla 6 installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/19c2a662c818a8c9ba6025562217cec8c8b78466/dist/pkg_bredcextensions-1.18.0-rc20.zip)
