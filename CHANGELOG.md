@@ -1,3 +1,15 @@
+# 1.18.1 Stable · 31 December 2026
+
+[Download the installer ZIP](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/4bce3b0371219303046ba8663d720322ac787eb6/dist/pkg_bredcextensions-1.18.1.zip) · [SHA-256](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/4bce3b0371219303046ba8663d720322ac787eb6/dist/pkg_bredcextensions-1.18.1.zip.sha256) · [User guide](https://docs.bredc.com/extensions/extensions-components/bredc-extension-manager)
+
+The Extension Manager catalogue entry now shows “Managed by Joomla Update”. Other extensions retain their package verification warnings. The Status filter and Details use the same wording. No installation or automatic update settings change.
+
+Katalogoppføringen for Extension Manager viser nå «Håndteres av Joomla-oppdatering». Andre utvidelser beholder varslene om pakkeverifisering.
+
+Back up files and database together before updating. Use Joomla’s extension updater or the installer ZIP above. GitHub’s generated source archives cannot be installed directly.
+
+SHA-256 `853a8884957e3ddfde504c53c2f0efd71c0234b059bb5b17ea5f8257de0b0d0c`
+
 # 1.18.0 Stable · 30 December 2026
 
 [Download the Joomla 6 installer](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/209ad52ea74e3604dd309425d54768828021bbd8/dist/pkg_bredcextensions-1.18.0.zip) · [SHA-256](https://raw.githubusercontent.com/bredcextensions/BREDC-Extension-Manager-Releases/209ad52ea74e3604dd309425d54768828021bbd8/dist/pkg_bredcextensions-1.18.0.zip.sha256) · [User guide](https://docs.bredc.com/extensions/extensions-components/bredc-extension-manager)
